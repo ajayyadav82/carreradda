@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPSC Elite | Premium IAS Preparation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #002e5b;     /* Deep Navy (Authority) */
+            --accent: #c5a059;      /* Gold (Premium) */
+            --text: #333;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Top Bar */
+        .top-notice {
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        /* Navigation */
+        header {
+            background: var(--white);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--accent); }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,46,91,0.85), rgba(0,46,91,0.85)), 
+                        url('https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 2.5rem; margin-bottom: 15px; }
+
+        .search-container {
+            max-width: 600px;
+            margin: 20px auto;
+            display: flex;
+        }
+
+        .search-container input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+
+        .search-container button {
+            padding: 15px 25px;
+            background: var(--accent);
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 0 5px 5px 0;
+            font-weight: bold;
+        }
+
+        /* Layout Grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            padding: 40px 8%;
+        }
+
+        /* Cards */
+        .section-box {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-item {
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .resource-item:hover {
+            border-color: var(--accent);
+            background: #fffdf9;
+        }
+
+        .resource-item i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Sidebar Sidebar */
+        .sidebar h3 {
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .sidebar-list {
+            list-style: none;
+            background: white;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .sidebar-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .sidebar-list li a {
+            text-decoration: none;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        /* Quiz Styling */
+        .quiz-container {
+            background: #fdfdfd;
+            border: 2px solid var(--accent);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .option-btn:hover { background: #f0f0f0; }
+
+        #feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            height: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-content { grid-template-columns: 1fr; }
+            header { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-notice">
+        <marquee behavior="scroll" direction="left">
+            🚨 Update: Daily Prelims Mock Test #45 is Live! | Download November 2025 Monthly Magazine PDF | Register for Free Scholarship Test 🚨
+        </marquee>
+    </div>
+
+    <header>
+        <div class="logo">UPSC<span>Elite</span></div>
+        <nav>
+            <ul>
+                <li><a href="#">Classroom</a></li>
+                <li><a href="#">Daily Analysis</a></li>
+                <li><a href="#">Resources</a></li>
+                <li><a href="#">Mock Tests</a></li>
+            </ul>
+        </nav>
+        <div class="auth">
+            <button style="padding: 10px 20px; cursor: pointer; border: 1px solid var(--primary); background: transparent;">Login</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Foundation for Your IAS Dreams</h1>
+        <p>Comprehensive Study Material, Live Classes, and Mentorship by Toppers</p>
+        <div class="search-container">
+            <input type="text" id="syllabusSearch" placeholder="Ex: GS Paper 2 Syllabus, Modern History Notes...">
+            <button onclick="searchAlert()">Search</button>
+        </div>
+    </section>
+
+    <div class="main-content">
+        
+        <div class="content-left">
+            
+            <div class="section-box">
+                <h2 class="section-title">Preparation Resources</h2>
+                <div class="resource-grid">
+                    <div class="resource-item">
+                        <i class="fas fa-book-open"></i>
+                        <h4>NCERT Summary</h4>
+                    </div>
+                    <div class="resource-item">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>PYQ Papers</h4>
+                    </div>
+                    <div class="resource-item">
+                        <i class="fas fa-video"></i>
+                        <h4>Free Lectures</h4>
+                    </div>
+                    <div class="resource-item">
+                        <i class="fas fa-map"></i>
+                        <h4>Infographics</h4>
+						
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <h2 class="section-title">Quick Prelims Quiz</h2>
+                <div class="quiz-container" id="quizBox">
+                    <p id="question"><strong>Question:</strong> Which of the following constitutional bodies is responsible for conducting elections to the Parliament?</p>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(false, this)">A) Ministry of Home Affairs</button>
+                        <button class="option-btn" onclick="checkAnswer(true, this)">B) Election Commission of India</button>
+                        <button class="option-btn" onclick="checkAnswer(false, this)">C) Supreme Court of India</button>
+                    </div>
+                    <p id="feedback"></p>
+                </div>
+            </div>
+
+        </div>
+
+        <aside class="sidebar">
+            <div class="section-box">
+                <h3>Latest Updates</h3>
+                <ul class="sidebar-list">
+                    <li><a href="#">• UPSC Civil Services 2026 Notification</a></li>
+                    <li><a href="#">• Interview Schedule for CSE 2025</a></li>
+                    <li><a href="#">• New Batch for Optional: PSIR & Geography</a></li>
+                    <li><a href="#">• Download UPSC Admit Card 2026</a></li>
+                </ul>
+            </div>
+
+            <div class="section-box" style="background: var(--primary); color: white;">
+                <h3>Current Affairs PDF</h3>
+                <p style="font-size: 0.8rem; margin: 10px 0;">Get our Monthly Compilation delivered to your email.</p>
+                <input type="email" placeholder="Your Email" style="width: 100%; padding: 8px; margin-bottom: 10px;">
+                <button style="width: 100%; padding: 10px; background: var(--accent); border: none; color: white; cursor: pointer;">Download Now</button>
+            </div>
+        </aside>
+
+    </div>
+
+    <script>
+        // Simple Quiz Logic
+        function checkAnswer(isCorrect, btn) {
+            const feedback = document.getElementById('feedback');
+            const allButtons = document.querySelectorAll('.option-btn');
+            
+            // Disable all buttons after clicking
+            allButtons.forEach(b => b.disabled = true);
+
+            if (isCorrect) {
+                feedback.innerText = "Excellent! Correct Answer.";
+                feedback.style.color = "green";
+                btn.style.background = "#d4edda";
+                btn.style.borderColor = "#28a745";
+            } else {
+                feedback.innerText = "Incorrect. The correct answer is B.";
+                feedback.style.color = "red";
+                btn.style.background = "#f8d7da";
+                btn.style.borderColor = "#dc3545";
+            }
+        }
+
+        // Search Alert
+        function searchAlert() {
+            let query = document.getElementById('syllabusSearch').value;
+            if(query) {
+                alert("Searching our database for: " + query);
+            } else {
+                alert("Please enter a topic to search.");
+            }
+        }
+
+        // Console log for initialization
+        console.log("UPSC Portal Initialized Successfully.");
+    </script>
+</body>
+</html>
